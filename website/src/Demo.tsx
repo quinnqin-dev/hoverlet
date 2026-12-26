@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Icon, type IconName } from './Icon'
 
 type Clip = {
@@ -31,9 +31,19 @@ function Recording({ clip }: { clip: Clip }) {
   const poster = `${import.meta.env.BASE_URL}media/${clip.id}.jpg`
   const source = `${import.meta.env.BASE_URL}media/${clip.id}.mp4`
 
+  const media = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (started || !media.current || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.5) setStarted(true)
+    }, { threshold: 0.5 })
+    observer.observe(media.current)
+    return () => observer.disconnect()
+  }, [started])
+
   return <div className="recording-stage">
-    <div className="recording-media">
-      {started && !failed ? <video src={source} poster={poster} width={720} height={1602} controls autoPlay muted playsInline aria-label={`${clip.label} in ${clip.app}`} aria-describedby={`${clip.id}-description`} onError={() => setFailed(true)} ref={(player) => player?.focus({ preventScroll: true })} /> : <>
+    <div className="recording-media" ref={media}>
+      {started && !failed ? <video src={source} poster={poster} width={720} height={1602} controls autoPlay muted playsInline aria-label={`${clip.label} in ${clip.app}`} aria-describedby={`${clip.id}-description`} onError={() => setFailed(true)} /> : <>
         <img src={poster} alt="" width={360} height={801} loading="lazy" />
         {failed ? <a className="recording-play" href={source}>Open video <Icon name="external" size={16} /></a> : <button type="button" className="recording-play" aria-label={`Play: ${clip.label} in ${clip.app}`} onClick={() => setStarted(true)}><Icon name="play" size={19} /> Play</button>}
       </>}
