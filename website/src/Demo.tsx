@@ -1,30 +1,47 @@
 import { useState, type KeyboardEvent } from 'react'
 import { Icon, type IconName } from './Icon'
 
-type Guide = {
+type Clip = {
   id: string
+  app: string
   label: string
   title: string
   description: string
-  steps: readonly string[]
+  seconds: number
   icon: IconName
 }
 
-const everyday: Guide[] = [
-  { id: 'word', label: 'Look up a word', title: 'Get unstuck on a single word.', description: 'Look up a word without leaving the page you’re reading.', steps: ['Open Translate from the floating button.', 'Switch to Word mode.', 'Drag over the word to see its meaning.'], icon: 'translate' },
-  { id: 'reply', label: 'Draft a reply', title: 'Get past the blank reply box.', description: 'Hoverlet can use nearby accessible messages for context. You decide whether to send the draft.', steps: ['Select Reply from the floating button.', 'Drag Reply onto the message you want to answer.', 'Review the draft and choose Use or Copy.'], icon: 'reply' },
-  { id: 'polish', label: 'Rewrite a draft', title: 'Fix the draft without starting over.', description: 'Review a revised version before inserting it into your message box.', steps: ['Write a draft in an accessible editor.', 'Open Polish and choose Rewrite.', 'Review the result and choose Use or Copy.'], icon: 'polish' },
-  { id: 'paragraph', label: 'Translate a paragraph', title: 'Read the paragraph in context.', description: 'Open a translation over the page you’re reading.', steps: ['Open Translate from the floating button.', 'Switch to Paragraph mode.', 'Drag over the paragraph you want to translate.'], icon: 'translate' },
-  { id: 'language', label: 'Change the target language', title: 'Translate into the language you need.', description: 'Set the language for your next translation.', steps: ['Open Target language.', 'Choose the language you want to read.', 'Run Translate again.'], icon: 'translate' },
+const everyday: Clip[] = [
+  { id: 'word', app: 'Gemini', label: 'Look up a word', title: 'Get unstuck on a single word.', description: 'Switch to Word mode and drag over “could” in a Gemini response. The Korean meaning appears on the same screen, so you can keep reading.', seconds: 8, icon: 'translate' },
+  { id: 'reply', app: 'Telegram', label: 'Draft a reply', title: 'Get past the blank reply box.', description: 'Drag Reply onto a Telegram message. Hoverlet uses the nearby conversation to draft a response and put it in the reply box. You still decide whether to send it.', seconds: 7, icon: 'reply' },
+  { id: 'polish', app: 'Telegram', label: 'Rewrite a draft', title: 'Fix the draft without starting over.', description: 'Open Polish from a draft you’ve already written and choose Rewrite. Check the updated text right there in the Telegram composer.', seconds: 7, icon: 'polish' },
+  { id: 'paragraph', app: 'Chrome', label: 'Translate a paragraph', title: 'Read the whole paragraph in context.', description: 'Switch to Paragraph mode in a Spanish news article. The Korean translation opens over the page instead of taking you to another app.', seconds: 9, icon: 'translate' },
+  { id: 'language', app: 'Gemini', label: 'Change the target language', title: 'Translate into the language you need.', description: 'Open Target language, choose Japanese instead of Korean, and run Translate again to see the new result.', seconds: 7, icon: 'translate' },
 ]
 
-const setup: Guide[] = [
-  { id: 'provider', label: 'Connect a provider', title: 'Choose the AI Hoverlet uses.', description: 'Use your own provider account or configure a supported local endpoint.', steps: ['Open AI Provider in Hoverlet.', 'Choose a provider and model.', 'Enter an API key if required, then save.'], icon: 'key' },
-  { id: 'appearance', label: 'Adjust the floating button', title: 'Make the button less distracting.', description: 'Set the appearance and visibility of the floating button.', steps: ['Open Appearance in Hoverlet.', 'Choose a theme.', 'Adjust button size and opacity.'], icon: 'spark' },
-  { id: 'actions', label: 'Explore custom actions', title: 'Set up a shortcut you’ll use again.', description: 'Add a shortcut for a task you do often.', steps: ['Open Actions in Hoverlet.', 'Choose Add custom action.', 'Start from scratch or use a template.'], icon: 'plus' },
+const setup: Clip[] = [
+  { id: 'provider', app: 'Hoverlet settings', label: 'Connect a provider', title: 'Choose the AI Hoverlet uses.', description: 'Open AI Provider and choose a connection. This recording shows where to enter an OpenAI API key and model, without entering any credentials.', seconds: 7, icon: 'key' },
+  { id: 'appearance', app: 'Hoverlet settings', label: 'Adjust the floating button', title: 'Make the button less distracting.', description: 'Open Appearance to choose a theme and adjust the floating button’s size and opacity.', seconds: 7, icon: 'spark' },
+  { id: 'actions', app: 'Hoverlet settings', label: 'Explore custom actions', title: 'Find the shortcut you keep wishing for.', description: 'Open Actions, then Add Action. The recording shows the options to start from scratch or use a template; it stops before creating or saving an action.', seconds: 7, icon: 'plus' },
 ]
 
-function ClipGallery({ clips, id }: { clips: Guide[]; id: string }) {
+function Recording({ clip }: { clip: Clip }) {
+  const [started, setStarted] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const poster = `${import.meta.env.BASE_URL}media/${clip.id}.jpg`
+  const source = `${import.meta.env.BASE_URL}media/${clip.id}.mp4`
+
+  return <div className="recording-stage">
+    <div className="recording-media">
+      {started && !failed ? <video src={source} poster={poster} width={720} height={1602} controls autoPlay muted playsInline aria-label={`${clip.label} in ${clip.app}`} aria-describedby={`${clip.id}-description`} onError={() => setFailed(true)} ref={(player) => player?.focus({ preventScroll: true })} /> : <>
+        <img src={poster} alt="" width={360} height={801} loading="lazy" />
+        {failed ? <a className="recording-play" href={source}>Open video <Icon name="external" size={16} /></a> : <button type="button" className="recording-play" aria-label={`Play: ${clip.label} in ${clip.app}`} onClick={() => setStarted(true)}><Icon name="play" size={19} /> Play</button>}
+      </>}
+    </div>
+  </div>
+}
+
+function ClipGallery({ clips, id }: { clips: Clip[]; id: string }) {
   const [selected, setSelected] = useState(0)
   const clip = clips[selected]
   const panel = `${id}-panel`
@@ -39,21 +56,21 @@ function ClipGallery({ clips, id }: { clips: Guide[]; id: string }) {
   }
 
   return <div className="clip-gallery">
-    <div className="clip-tabs" role="tablist" aria-label={id === 'demo' ? 'Things to try' : 'Setup guides'} aria-orientation="vertical">
+    <div className="clip-tabs" role="tablist" aria-label={id === 'demo' ? 'Things to try' : 'Setup recordings'} aria-orientation="vertical">
       {clips.map((item, index) => <button type="button" key={item.id} role="tab" id={`${id}-tab-${item.id}`} aria-selected={selected === index} aria-controls={panel} tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)} onKeyDown={moveTab}>
-        <span className="feature-icon"><Icon name={item.icon} size={19} /></span><strong>{item.label}</strong><Icon name="chevron" size={16} />
+        <span className="feature-icon"><Icon name={item.icon} size={19} /></span><span><strong>{item.label}</strong><small>{item.app}</small></span><Icon name="chevron" size={16} />
       </button>)}
     </div>
     <div id={panel} className="clip-panel" role="tabpanel" aria-labelledby={`${id}-tab-${clip.id}`}>
-      <div className="clip-copy"><h3>{clip.title}</h3><p>{clip.description}</p></div>
-      <ol className="guide-steps">{clip.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      <div className="clip-copy"><p className="clip-caption">{clip.app} <span aria-hidden="true">·</span> {clip.seconds}s <span aria-hidden="true">·</span> Silent</p><h3>{clip.title}</h3><p id={`${clip.id}-description`}>{clip.description}</p></div>
+      <Recording key={clip.id} clip={clip} />
     </div>
   </div>
 }
 
 export function Demo() {
   return <section className="section wrap" id="demo" aria-labelledby="demo-title">
-    <div className="section-heading"><h2 id="demo-title">Try it on your phone.</h2><p>Choose a task for step-by-step instructions.</p></div>
+    <div className="section-heading"><h2 id="demo-title">See it in a real app.</h2><p>Pick something you’d do on your phone. These are short recordings from an Android device.</p></div>
     <ClipGallery clips={everyday} id="demo" />
   </section>
 }

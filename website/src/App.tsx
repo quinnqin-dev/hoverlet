@@ -3,7 +3,7 @@ import { Demo, Setup } from './Demo'
 import { Icon } from './Icon'
 import { android, faq, links, version } from './site'
 
-const nav = [['Guides', '#demo'], ['Setup', '#how-it-works'], ['FAQ', '#support']] as const
+const nav = [['Demos', '#demo'], ['Setup', '#how-it-works'], ['FAQ', '#support']] as const
 const availability = links.apk ? 'Download for Android' : 'Android availability'
 
 function Brand() {
@@ -21,7 +21,7 @@ function Header() {
   }}>
     <div className="wrap nav-bar"><Brand />
       <nav aria-label="Main navigation" className="desktop-nav">{nav.map(([text, url]) => <a href={url} key={url}>{text}</a>)}</nav>
-      <a className="nav-cta" href="#download">{links.apk ? 'Get Hoverlet' : 'Availability'} <Icon name="down" size={15} /></a>
+      <a className="nav-cta" href={links.apk ?? '#download'}>{links.apk ? 'Get Hoverlet' : 'Availability'} <Icon name="down" size={15} /></a>
       <button type="button" ref={toggle} className="nav-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} /></button>
     </div>
     <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-open={open} inert={!open}><div className="wrap">{nav.map(([text, url]) => <a href={url} key={url} onClick={() => setOpen(false)}>{text}<Icon name="chevron" size={16} /></a>)}</div></nav>
@@ -44,7 +44,7 @@ function Orb() {
     <div className="orb-grid" aria-hidden="true" /><div className="orb-aura" aria-hidden="true" />
     <div className="orbit orbit-one" aria-hidden="true" /><div className="orbit orbit-two" aria-hidden="true" /><div className="orbit orbit-three" aria-hidden="true" />
     <i className="orb-star star-one" aria-hidden="true" /><i className="orb-star star-two" aria-hidden="true" /><i className="orb-star star-three" aria-hidden="true" />
-    <div className="orb-float"><a className="orb" href="#demo" aria-label="Read the Hoverlet guides"><span className="orb-liquid" /><img src={`${import.meta.env.BASE_URL}hoverlet-mark.webp`} width="384" height="384" alt="" /></a></div>
+    <div className="orb-float"><a className="orb" href="#demo" aria-label="Watch Hoverlet in a real app"><span className="orb-liquid" /><img src={`${import.meta.env.BASE_URL}hoverlet-mark.webp`} width="384" height="384" alt="" /></a></div>
     <div className="orb-chip orb-chip-top" aria-hidden="true"><Icon name="translate" size={15} /> Translate</div>
     <div className="orb-chip orb-chip-bottom" aria-hidden="true"><Icon name="reply" size={15} /> Reply</div>
     <div className="orb-chip orb-chip-side" aria-hidden="true"><Icon name="polish" size={15} /> Polish</div>
@@ -57,7 +57,7 @@ function Hero() {
     <div className="hero-copy"><p className="hero-kicker"><Icon name="android" size={17} /> A floating shortcut for Android</p>
       <h1 id="hero-title"><span>Find the words.</span><span>Stay in the chat.</span></h1>
       <p className="hero-description">Look up a word, draft a reply, or rewrite what you’re typing without bouncing between apps. Just open Hoverlet’s floating button when you need it.</p>
-      <div className="hero-actions"><a className="button primary" href="#demo">See how it works <Icon name="arrow" size={17} /></a><a className="button secondary" href="#download">{availability} <Icon name="down" size={16} /></a></div>
+      <div className="hero-actions"><a className="button primary" href={links.apk ?? '#download'}>{availability} <Icon name="down" size={16} /></a><a className="button secondary" href="#demo">Watch it in action <Icon name="play" size={17} /></a></div>
       <p className="hero-meta">{android}<span aria-hidden="true" /> Uses the AI provider you choose</p>
     </div><Orb />
   </section>
