@@ -15,4 +15,4 @@ Before publishing:
 
 - Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** on the repository. The website workflow deploys from `main` to `https://quinnqin-dev.github.io/hoverlet/`.
 - The workflow sets `HOVERLET_SITE_URL` to that full HTTPS URL, including `/hoverlet/`, for canonical, Open Graph and sitemap URLs. A local build without this setting emits `noindex`.
-- Verify that the source link is accessible to the intended visitors. Add APK, release notes, privacy policy and terms URLs to `src/site.ts` only when approved and available. The website does not publish the local privacy draft.
+- Verify that the source link is accessible to the intended visitors. Add APK, release notes, privacy policy and terms URLs to `src/site.ts` only when approved and available. The footer links to the official policy in the public repository.
