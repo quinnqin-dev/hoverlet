@@ -4,7 +4,6 @@ import { Icon } from './Icon'
 import { android, faq, links, version } from './site'
 
 const nav = [['Demos', '#demo'], ['Setup', '#how-it-works'], ['FAQ', '#support']] as const
-const availability = links.apk ? 'Download for Android' : 'Android availability'
 
 function Brand() {
   return <a className="brand" href="#top"><img src={`${import.meta.env.BASE_URL}hoverlet-mark.webp`} width="33" height="33" alt="" /><span>Hoverlet</span></a>
@@ -57,8 +56,8 @@ function Hero() {
     <div className="hero-copy"><p className="hero-kicker"><Icon name="android" size={17} /> A floating shortcut for Android</p>
       <h1 id="hero-title"><span>Find the words.</span><span>Stay in the chat.</span></h1>
       <p className="hero-description">Look up a word, draft a reply, or rewrite what you’re typing without bouncing between apps. Just open Hoverlet’s floating button when you need it.</p>
-      <div className="hero-actions"><a className="button primary" href={links.apk ?? '#download'}>{availability} <Icon name="down" size={16} /></a><a className="button secondary" href="#demo">Watch it in action <Icon name="play" size={17} /></a></div>
-      <p className="hero-meta">{android}<span aria-hidden="true" /> Uses the AI provider you choose</p>
+      <div className="hero-actions">{links.apk ? <a className="button primary" href={links.apk}>Download APK <Icon name="down" size={16} /></a> : <button className="button primary" disabled>Coming soon</button>}<a className="button secondary" href="#demo">See how it works <Icon name="play" size={17} /></a></div>
+      <p className="hero-meta">Android 12+ · Free &amp; open source</p>
     </div><Orb />
   </section>
 }
