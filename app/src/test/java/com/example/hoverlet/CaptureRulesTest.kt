@@ -39,4 +39,13 @@ class CaptureRulesTest {
         val result = CaptureRules.limitLines(listOf("one", "two", "three", "four"), maxLines = 3, maxCharacters = 10)
         assertEquals(listOf("three", "four"), result)
     }
+    @Test fun paragraphTranslationRemovesOnlyTelegramTimestampSuffix() {
+        val telegram = "org.telegram.messenger"
+        val body = "Meet at 20:42."
+        assertEquals(body, CaptureRules.paragraphText(telegram, "$body\nReceived at 20:42"))
+        assertEquals(body, CaptureRules.paragraphText(telegram, "$body\r\nSent at 8:42 PM"))
+        assertEquals("$body\nReceived at 20:42", CaptureRules.paragraphText("example.reader", "$body\nReceived at 20:42"))
+        assertEquals("$body\nReceived at 20:42 yesterday", CaptureRules.paragraphText(telegram, "$body\nReceived at 20:42 yesterday"))
+        assertEquals("Received at 20:42", CaptureRules.paragraphText(telegram, "Received at 20:42"))
+    }
 }

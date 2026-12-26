@@ -44,6 +44,14 @@ object CaptureRules {
         return telegram && placeholder.matches(text)
     }
 
+    private val telegramMessageTime = Regex(
+        "\\r?\\n(?:Received|Sent) at (?:[01]?\\d|2[0-3]):[0-5]\\d(?:[ \\u00a0][AP]M)?$",
+        RegexOption.IGNORE_CASE,
+    )
+
+    fun paragraphText(packageName: String, text: String): String =
+        if (packageName == "org.telegram.messenger") text.replace(telegramMessageTime, "").trimEnd() else text
+
     fun shouldIgnoreChatText(text: String): Boolean {
         val value = text.trim()
         if (value.isEmpty()) return true
