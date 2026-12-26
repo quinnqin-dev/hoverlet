@@ -115,7 +115,7 @@ class AccessibilityCapture(
         if (requiredPackage.isBlank()) return emptyList()
         val tree = snapshotTree(root, ScanGoal.REGION_TEXT)
         val textNodes = tree.nodes.filter { node ->
-            val text = node.text?.trim().orEmpty()
+            val text = CaptureRules.paragraphText(requiredPackage, node.text?.trim().orEmpty())
             node.visible && !node.editable && node.packageName == requiredPackage &&
                 !node.isPassword && !CaptureRules.isBlockedPackage(node.packageName, blockedPackages) &&
                 node.packageName != "com.example.hoverlet" && text.isNotEmpty() &&
@@ -162,7 +162,7 @@ class AccessibilityCapture(
             groupedIndices.addAll(parts.map { it.index })
             val bounds = Rect(parts.first().bounds)
             parts.drop(1).forEach { bounds.union(it.bounds) }
-            ParagraphTextCandidate(parts.joinToString(" ") { it.text.orEmpty().trim() }, bounds)
+            ParagraphTextCandidate(parts.joinToString(" ") { CaptureRules.paragraphText(requiredPackage, it.text.orEmpty().trim()) }, bounds)
         }
         val ungrouped = textNodes.filterNot { it.index in groupedIndices }
         val shadowedAncestors = mutableSetOf<Int>()
@@ -176,7 +176,7 @@ class AccessibilityCapture(
             }
         }
         return grouped + ungrouped.filterNot { it.index in shadowedAncestors }.distinctBy { it.bounds }
-            .map { node -> ParagraphTextCandidate(node.text.orEmpty().trim(), node.bounds) }
+            .map { node -> ParagraphTextCandidate(CaptureRules.paragraphText(requiredPackage, node.text.orEmpty().trim()), node.bounds) }
     }
 
     /** Returns words only when the target application supplies per-character accessibility bounds. */
