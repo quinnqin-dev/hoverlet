@@ -12,7 +12,7 @@ export const links: SiteLinks = {
   support: 'mailto:hello.quinnbuild@gmail.com',
   apk: 'https://github.com/quinnqin-dev/hoverlet/releases/download/v1.0.0/Hoverlet-1.0.0-final.apk',
   releaseNotes: 'https://github.com/quinnqin-dev/hoverlet/releases/tag/v1.0.0',
-  privacy: null,
+  privacy: 'https://github.com/quinnqin-dev/hoverlet/blob/main/PRIVACY.md',
   terms: null,
 }
 

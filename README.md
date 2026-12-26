@@ -11,11 +11,11 @@ GitHub: [quinnqin-dev/hoverlet](https://github.com/quinnqin-dev/hoverlet) · Pla
 - Configure a Provider and its credentials in the app. Hoverlet does not provide its own AI server. Provider entries are not evidence of live compatibility; see [Provider implementation status](docs/PROVIDERS.md).
 - Run an AI action explicitly before relevant text is sent to the configured Provider. Generated output is inserted only after choosing Use and passing target checks, or copied after choosing Copy. Hoverlet does not automatically send a chat message.
 
-See [Permissions](docs/PERMISSIONS.md), [Data flow](docs/DATA_FLOW.md), and [FAQ](docs/FAQ.md) for implementation details. The local [privacy notice draft](PRIVACY.md) is not published or legally approved; Provider-side retention and legal terms depend on the configured service.
+See [Permissions](docs/PERMISSIONS.md), [Data flow](docs/DATA_FLOW.md), and [FAQ](docs/FAQ.md) for implementation details. See the [Privacy Policy](PRIVACY.md) for how Hoverlet handles data. Provider-side retention and legal terms depend on the configured service.
 
 ## Contact
 
-Hoverlet is maintained under Quinn Build, an independent developer brand. For project, privacy, or contribution questions, contact [hello.quinnbuild@gmail.com](mailto:hello.quinnbuild@gmail.com). A public privacy-policy URL has not yet been established.
+Hoverlet is maintained under Quinn Build, an independent developer brand. For project, privacy, or contribution questions, contact [hello.quinnbuild@gmail.com](mailto:hello.quinnbuild@gmail.com).
 
 ## Build and test
 

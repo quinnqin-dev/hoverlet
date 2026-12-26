@@ -38,7 +38,7 @@ Use JDK 25 and an Android SDK that includes API 37. Build with `./gradlew :app:a
 
 ## Where is the privacy policy?
 
-A local source-based draft is in [PRIVACY.md](../PRIVACY.md), but it is not published or legally approved. The About screen's placeholder privacy link is still not wired to a verified URL. The policy lists the project’s privacy contact and explains how to reach your provider about data it receives.
+The official [Privacy Policy](../PRIVACY.md) is available from the website footer. The policy lists the project’s privacy contact and explains how to reach your provider about data it receives.
 
 ## Is `1.0.0` published?
 
