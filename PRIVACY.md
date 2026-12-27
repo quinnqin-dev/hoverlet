@@ -26,7 +26,7 @@ In version 1.0.0, OpenAI connections use an API key. ChatGPT subscription sign-i
 
 ## Website and support
 
-The Hoverlet website is hosted on GitHub Pages. The website serves static pages, images, and optional demonstration videos and does not include analytics scripts, tracking cookies, or an AI input. GitHub handles requests to the site, including associated technical information such as IP addresses, under its own privacy statement. [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+The Hoverlet website is hosted on GitHub Pages and uses Cloudflare Web Analytics to measure website visits. Cloudflare Web Analytics does not use cookies or browser fingerprinting to identify individual visitors. GitHub and Cloudflare process technical information associated with requests to provide hosting and analytics; this policy does not claim that no visit data is collected. Their handling of that information is governed by their respective privacy statements: [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/). The website does not include an AI input.
 
 If you contact Quinn Build, the email address and information you send are used to respond and handle your request. Please omit credentials, sensitive chat content, or unrelated personal information from support messages.
 

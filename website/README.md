@@ -9,7 +9,7 @@ npm run build
 npm run preview
 ```
 
-`dist/` is a static, pre-rendered site for [quinnqin-dev/hoverlet](https://github.com/quinnqin-dev/hoverlet). The production base path is `/hoverlet/`; open `/hoverlet/` when using `npm run preview`. The walkthroughs use bundled Android recordings and still posters. Videos play once, muted, when at least half the player is visible. Visitors can play them manually, including when reduced motion is enabled. The site does not use an AI endpoint, remote fonts, or analytics.
+`dist/` is a static, pre-rendered site for [quinnqin-dev/hoverlet](https://github.com/quinnqin-dev/hoverlet). The production base path is `/hoverlet/`; open `/hoverlet/` when using `npm run preview`. The walkthroughs use bundled Android recordings and still posters. Videos play once, muted, when at least half the player is visible. Visitors can play them manually, including when reduced motion is enabled. The site uses Cloudflare Web Analytics to measure visits. Analytics does not use cookies or browser fingerprinting to identify individual visitors; GitHub Pages and Cloudflare still process technical information associated with site requests. The site does not use an AI endpoint or remote fonts.
 
 Before publishing:
 
